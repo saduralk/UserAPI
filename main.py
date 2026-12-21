@@ -1,20 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-
-class UserCreate(BaseModel):
-    name: str
-    age: int
-    role: str
-
-class UserUpdate(BaseModel):
-    name: str
-    age: int
-    role: str
-
-class UserPatch(BaseModel):
-    name: str | None = None
-    age: int | None = None
-    role: str | None = None
+from schemas import UserCreate, UserUpdate, UserPatch
 
 app = FastAPI()
 
@@ -78,7 +63,6 @@ def patch_user(user_id: int, user_patch: UserPatch):
             raise HTTPException(
                 status_code=400, detail="No fields provided for update"
             )
-        update_data = user_patch.model_dump(exclude_unset=True)
         user.update(update_data)
         return user
 
