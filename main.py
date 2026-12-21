@@ -1,14 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from schemas import UserCreate, UserUpdate, UserPatch
+from data import users
 
 app = FastAPI()
-
-users = [
-    {"id": 1, "name": "Alice", "age": 25, "role": "user"},
-    {"id": 2, "name": "Bob", "age": 31, "role": "user"},
-    {"id": 3, "name": "Charlie", "age": 19, "role": "user"},
-    {"id": 4, "name": "Diana", "age": 42, "role": "moderator"}
-]
 
 # Update a user by ID
 @app.put("/users/{user_id}", status_code=200)
