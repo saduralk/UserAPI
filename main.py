@@ -1,8 +1,10 @@
 from fastapi import FastAPI, HTTPException
 from schemas import UserCreate, UserUpdate, UserPatch
+from routers import users as users_router
 from data import users
 
 app = FastAPI()
+app.include_router(users_router.router)
 
 # Update a user by ID
 @app.put("/users/{user_id}", status_code=200)
@@ -28,13 +30,6 @@ def create_user(user: UserCreate):
 @app.get("/")
 def home():
     return {"message": "Hello, world!"}
-
-
-# Show all users
-@app.get("/users")
-def get_users():
-    return users
-
 
 # Get a specific user by ID
 @app.get("/users/{user_id}")
