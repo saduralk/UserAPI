@@ -2,14 +2,14 @@ from fastapi import APIRouter, HTTPException
 from schemas import UserCreate, UserUpdate, UserPatch
 from data import users
 
-router = APIRouter()
+router = APIRouter(prefix="/users")
 
-@router.get("/users")
+@router.get("/")
 def get_users():
     return users
 
 # Update a user by ID
-@router.put("/users/{user_id}", status_code=200)
+@router.put("/{user_id}", status_code=200)
 def update_user(user_id: int, user_update: UserUpdate):
     user = next((user for user in users if user["id"] == user_id), None)
     if user is not None:
@@ -21,7 +21,7 @@ def update_user(user_id: int, user_update: UserUpdate):
         )
 
 # Get a specific user by ID
-@router.get("/users/{user_id}")
+@router.get("/{user_id}")
 def get_user(user_id: int):
     user = next((user for user in users if user["id"] == user_id), None)
     if user is not None:
@@ -32,7 +32,7 @@ def get_user(user_id: int):
         )
 
 # Patch a user by ID
-@router.patch("/users/{user_id}", status_code=200)
+@router.patch("/{user_id}", status_code=200)
 def patch_user(user_id: int, user_patch: UserPatch):
     user = next((user for user in users if user["id"] == user_id), None)
     if user is not None:
@@ -49,7 +49,7 @@ def patch_user(user_id: int, user_patch: UserPatch):
         )
 
 # Delete a user by ID
-@router.delete("/users/{user_id}", status_code=200)
+@router.delete("/{user_id}", status_code=200)
 def delete_user(user_id: int):
     user = next((user for user in users if user["id"] == user_id), None)
     if user is not None:
@@ -60,7 +60,7 @@ def delete_user(user_id: int):
         )
 
 # Create a new user
-@router.post("/users", status_code=201)
+@router.post("/", status_code=201)
 def create_user(user: UserCreate):
     new_id = max(existing_user["id"] for existing_user in users) + 1 if users else 1
     new_user = {"id": new_id, **user.model_dump()}
