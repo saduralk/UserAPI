@@ -16,32 +16,42 @@ cursor.execute('''
                )
 
 # Insert users into the database.
-cursor.execute("INSERT INTO users (name, age, role) " \
-"VALUES ('Alice', 25, 'admin')")
+#cursor.execute("INSERT INTO users (name, age, role) " \
+#"VALUES ('Alice', 25, 'admin')")
 
-cursor.execute("INSERT INTO users (name, age, role) " \
-"VALUES ('Bob', 31, 'user')")
+#cursor.execute("INSERT INTO users (name, age, role) " \
+#"VALUES ('Bob', 31, 'user')")
 
-cursor.execute("INSERT INTO users (name, age, role) " \
-"VALUES ('Charlie', 19, 'user')")
+#cursor.execute("INSERT INTO users (name, age, role) " \
+#"VALUES ('Charlie', 19, 'user')")
 
-cursor.execute("INSERT INTO users (name, age, role) " \
-"VALUES ('Diana', 42, 'moderator')")
+#cursor.execute("INSERT INTO users (name, age, role) " \
+#"VALUES ('Diana', 42, 'moderator')")
+
+# Update Alice's role.
+cursor.execute("""
+UPDATE users
+SET role = 'moderator'
+WHERE id = 1
+""")
 
 # Retrieve all users from the database.
-cursor.execute("SELECT * FROM users WHERE age > 25")
+# cursor.execute("SELECT * FROM users WHERE age < 30 AND role = 'user'")
 
 # Fetch all returned records.
-users = cursor.fetchall()
+#users = cursor.fetchall()
 
 # Display the records.
-for user in users:
-    print(user)
+#for user in users:
+#    print(user)
 
 # Save the changes.
 connection.commit()
 
-print("Users table created successfully!")
+print("Users updated successfully!")
+
+cursor.execute("SELECT * FROM users WHERE id = 1")
+print(cursor.fetchall())
 
 # Close the connection.
 connection.close()
