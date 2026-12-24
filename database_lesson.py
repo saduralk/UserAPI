@@ -35,6 +35,12 @@ SET role = 'moderator'
 WHERE id = 1
 """)
 
+# Delete Charlie's record.
+cursor.execute("""
+DELETE FROM users
+WHERE id = 3
+""")
+
 # Retrieve all users from the database.
 # cursor.execute("SELECT * FROM users WHERE age < 30 AND role = 'user'")
 
@@ -48,10 +54,20 @@ WHERE id = 1
 # Save the changes.
 connection.commit()
 
-print("Users updated successfully!")
+print("User deleted successfully!")
 
-cursor.execute("SELECT * FROM users WHERE id = 1")
+cursor.execute("SELECT * FROM users WHERE id = 3")
 print(cursor.fetchall())
+
+# Retrieve a user using a Python variable.
+user_id = 1
+
+cursor.execute(
+    "SELECT * FROM users WHERE id = ?",
+    (user_id,)
+)
+
+user = cursor.fetchone()
 
 # Close the connection.
 connection.close()
