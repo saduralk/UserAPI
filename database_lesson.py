@@ -15,56 +15,30 @@ cursor.execute('''
     role TEXT NOT NULL)'''
                )
 
-# Insert users into the database.
-#cursor.execute("INSERT INTO users (name, age, role) " \
-#"VALUES ('Alice', 25, 'admin')")
+# Insert a user using Python variables.
+new_name = "Ethan"
+new_age = 28
+new_role = "User"
 
-#cursor.execute("INSERT INTO users (name, age, role) " \
-#"VALUES ('Bob', 31, 'user')")
+cursor.execute(
+    "INSERT INTO users (name, age, role) \
+    VALUES (?, ?, ?)",
+    (new_name, new_age, new_role)
+)
 
-#cursor.execute("INSERT INTO users (name, age, role) " \
-#"VALUES ('Charlie', 19, 'user')")
-
-#cursor.execute("INSERT INTO users (name, age, role) " \
-#"VALUES ('Diana', 42, 'moderator')")
-
-# Update Alice's role.
-cursor.execute("""
-UPDATE users
-SET role = 'moderator'
-WHERE id = 1
-""")
-
-# Delete Charlie's record.
-cursor.execute("""
-DELETE FROM users
-WHERE id = 3
-""")
-
-# Retrieve all users from the database.
-# cursor.execute("SELECT * FROM users WHERE age < 30 AND role = 'user'")
-
-# Fetch all returned records.
-#users = cursor.fetchall()
-
-# Display the records.
-#for user in users:
-#    print(user)
+print("New user inserted successfully!")
 
 # Save the changes.
 connection.commit()
 
-# Retrieve a user using a Python variable.
-user_id = 1
+new_user_id = cursor.lastrowid
 
 cursor.execute(
     "SELECT * FROM users WHERE id = ?",
-    (user_id,)
+    (new_user_id,)
 )
-
-user = cursor.fetchone()
-
-print("Retrieved user: ", user)
+new_user = cursor.fetchone()
+print("New user ID:", new_user_id)
 
 # Close the connection.
 connection.close()
