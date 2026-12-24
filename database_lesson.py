@@ -54,11 +54,6 @@ WHERE id = 3
 # Save the changes.
 connection.commit()
 
-print("User deleted successfully!")
-
-cursor.execute("SELECT * FROM users WHERE id = 3")
-print(cursor.fetchall())
-
 # Retrieve a user using a Python variable.
 user_id = 1
 
@@ -68,6 +63,8 @@ cursor.execute(
 )
 
 user = cursor.fetchone()
+
+print("Retrieved user: ", user)
 
 # Close the connection.
 connection.close()
